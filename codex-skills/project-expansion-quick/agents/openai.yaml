@@ -1,0 +1,7 @@
+interface:
+  display_name: "Project Expansion Quick"
+  short_description: "Explicit quick expansion review."
+  default_prompt: "Use $project-expansion-quick to review this project context concisely for opportunities, risks, and future directions."
+
+policy:
+  allow_implicit_invocation: false

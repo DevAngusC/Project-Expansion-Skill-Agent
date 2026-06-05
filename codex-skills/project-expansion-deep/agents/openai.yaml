@@ -1,0 +1,7 @@
+interface:
+  display_name: "Project Expansion Deep"
+  short_description: "Full strategic expansion review."
+  default_prompt: "Use $project-expansion-deep to produce a full Project Expansion review for this project context."
+
+policy:
+  allow_implicit_invocation: true

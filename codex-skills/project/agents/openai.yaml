@@ -1,0 +1,7 @@
+interface:
+  display_name: "Project"
+  short_description: "Route $project expand to expansion review."
+  default_prompt: "Use $project expand standard to review this project context for overlooked opportunities, risks, and future directions."
+
+policy:
+  allow_implicit_invocation: false
