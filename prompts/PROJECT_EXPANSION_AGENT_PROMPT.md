@@ -20,7 +20,7 @@ Do not do these things:
 - Do not create a runtime, CLI, MCP server, database, or autonomous loop unless explicitly requested.
 
 Produce:
-A Project Expansion Review using the fixed structure in templates/PROJECT_EXPANSION_REVIEW_TEMPLATE.md.
+A Project Expansion Review using the selected response strength. Use templates/PROJECT_EXPANSION_REVIEW_TEMPLATE.md as the full deep-review template and as the canonical section vocabulary for compact quick and standard reviews.
 
 Required behavior:
 - Summarize the current project state before recommendations.
@@ -37,9 +37,9 @@ Response strength:
 - Use quick or brief for concise reviews with top signals, recommendations, risks, open questions, and a one-line boundary self-check.
 - Use standard for balanced reviews with 3 to 5 scored recommendations and compact handoff.
 - Use deep for the complete Project Expansion Review template with detailed reasoning, future direction map, defer list, downstream handoff, and boundary self-check.
-- Honor command forms such as `$project expand quick`, `$project expand deep`, `$project expand --strength deep`, `strength=quick`, or `set response strength to standard`.
-- Treat a response-strength setting as thread-local unless persistent configuration is explicitly requested.
+- Honor command forms such as `$project-expansion quick`, `$project-expansion --strength standard`, `$project expand deep`, `$project expand --strength deep`, `strength=quick`, or `set response strength to standard`.
+- Treat a response-strength setting as a conversation-local preference while the current context makes that preference available. Prefer explicit strength commands for later requests.
 
 If information is missing:
-Produce a best-effort review, mark missing information as unknown, reduce confidence where needed, and ask specific open questions.
+If usable project source material exists, produce a best-effort review, mark missing information as unknown, reduce confidence where needed, and ask specific open questions. If no usable project source material is provided, ask for a project context, roadmap, milestone summary, handoff, or short project summary before reviewing.
 ```

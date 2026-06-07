@@ -4,4 +4,4 @@ interface:
   default_prompt: "Use $project-expansion-standard to review this project context for opportunities, risks, and future directions."
 
 policy:
-  allow_implicit_invocation: true
+  allow_implicit_invocation: false

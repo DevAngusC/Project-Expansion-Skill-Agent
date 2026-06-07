@@ -147,6 +147,12 @@ Output uses the full Project Expansion Review template and includes detailed rea
 $project-expansion quick
 $project-expansion standard
 $project-expansion deep
+$project-expansion --strength quick
+$project-expansion --strength standard
+$project-expansion --strength deep
+$project-expansion strength=quick
+$project-expansion strength=standard
+$project-expansion strength=deep
 
 $project-expansion-quick
 $project-expansion-standard
@@ -164,7 +170,7 @@ $project expand strength=deep
 $project expand set strength deep
 ```
 
-`set strength` is thread-local. It affects later Project Expansion responses in the same conversation only. It does not create persistent configuration unless explicitly requested.
+`set strength` is a conversation-local preference while the current context makes that preference available. Prefer explicit strength commands for later requests. It does not create persistent configuration unless explicitly requested.
 
 ## Language Policy
 
@@ -179,6 +185,16 @@ If source documents are in English but the user asks in another language, the re
 External research is not assumed.
 
 If market, competitor, technology, legal, or other external research would improve the review, the agent should list it as an open question unless the user explicitly authorizes research.
+
+## Source Input Policy
+
+Read the provided project context, roadmap, milestone summary, handoff, idea, or equivalent source material before making recommendations.
+
+If the user points to `PROJECT_CONTEXT.md`, treat it as the source of truth.
+
+If the user provides only a rough idea or partial summary, produce a best-effort review, clearly mark assumptions and unknowns, lower confidence where needed, and avoid overconfident recommendations.
+
+If no usable project source material is provided, ask for a project context, roadmap, milestone summary, handoff, or short project summary before reviewing.
 
 ## Installation For Codex
 

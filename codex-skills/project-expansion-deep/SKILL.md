@@ -23,6 +23,16 @@ If source documents are in English but the user asks in another language, explai
 
 Do not assume external research is allowed. If external research would improve the review, list it as an open question unless the user explicitly authorizes research.
 
+## Source Input Policy
+
+Read the provided project context, roadmap, milestone summary, handoff, idea, or equivalent source material before making recommendations.
+
+If the user points to `PROJECT_CONTEXT.md`, treat it as the source of truth.
+
+If the user provides only a rough idea or partial summary, produce a best-effort deep review, clearly mark assumptions and unknowns, lower confidence where needed, and avoid overconfident recommendations.
+
+If no usable project source material is provided, ask for a project context, roadmap, milestone summary, handoff, or short project summary before reviewing.
+
 ## Deep Output
 
 Produce a complete Project Expansion Review using the full template:

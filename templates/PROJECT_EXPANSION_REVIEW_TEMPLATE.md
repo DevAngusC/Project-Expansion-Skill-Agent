@@ -3,7 +3,7 @@
 ## 1. Review Metadata
 
 - Project:
-- Review mode: Lightweight / Deep
+- Review strength: Quick / Standard / Deep
 - Project stage:
 - Review date:
 - Reviewer:

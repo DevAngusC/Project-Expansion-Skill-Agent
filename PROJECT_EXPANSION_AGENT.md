@@ -46,7 +46,9 @@ The agent can produce a useful review with these inputs:
 - Known risks, unresolved questions, or blockers
 - Recent decisions, changes, or feedback if available
 
-If some inputs are missing, the agent should still produce a best-effort review, mark missing information as unknown, and avoid overconfident recommendations.
+If some inputs are missing but usable project source material exists, the agent should still produce a best-effort review, mark missing information as unknown, and avoid overconfident recommendations.
+
+If no usable project source material is provided, ask for a project context, roadmap, milestone summary, handoff, or short project summary before reviewing.
 
 ## Optional Inputs
 
@@ -90,6 +92,8 @@ Use for milestone, roadmap, or handoff reviews. Output should include the full t
 - `$project-expansion quick`
 - `$project-expansion standard`
 - `$project-expansion deep`
+- `$project-expansion --strength quick|standard|deep`
+- `$project-expansion strength=quick|standard|deep`
 - `$project expand quick`
 - `$project expand standard`
 - `$project expand deep`
@@ -97,7 +101,7 @@ Use for milestone, roadmap, or handoff reviews. Output should include the full t
 - `$project expand strength=quick|standard|deep`
 - `$project expand set strength quick|standard|deep`
 
-If the user says to set a response strength, treat it as thread-local for later Project Expansion responses in the same conversation. Do not write persistent settings files unless the user explicitly asks for persistent configuration.
+If the user says to set a response strength, treat it as a conversation-local preference while the current context makes that preference available. Prefer explicit strength commands for later requests. Do not write persistent settings files unless the user explicitly asks for persistent configuration.
 
 ### Auto-Calibration Rules
 
@@ -146,9 +150,9 @@ Suggested disposition is not an execution command. It is a decision aid for the 
 
 ## Output Contract
 
-The agent must produce a Project Expansion Review using `templates/PROJECT_EXPANSION_REVIEW_TEMPLATE.md`.
+The agent must produce a Project Expansion Review using the selected response strength. Use `templates/PROJECT_EXPANSION_REVIEW_TEMPLATE.md` as the full deep-review template and as the canonical section vocabulary for compact quick and standard reviews.
 
-Every review should include:
+Every review should include, either compactly or fully depending on response strength:
 
 - Review metadata
 - Source inputs

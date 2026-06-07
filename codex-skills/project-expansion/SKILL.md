@@ -1,6 +1,6 @@
 ---
 name: project-expansion
-description: Use when the user wants a high-level Project Expansion review of a project, roadmap, project context, milestone, handoff, or idea to discover overlooked opportunities, possible feature directions, emerging risks, future development paths, scope-control concerns, or strategic open questions. Also use when the user writes "$project expand" as a command alias, including response-strength controls such as quick, standard, deep, --strength, or strength=. Use for documentation-first project expansion analysis, not for writing code, creating detailed development task plans, executing implementation, or building a runtime.
+description: Use when the user wants a high-level Project Expansion review of a project, roadmap, project context, milestone, handoff, or idea to discover overlooked opportunities, possible feature directions, emerging risks, future development paths, scope-control concerns, or strategic open questions. Supports direct response-strength controls such as quick, standard, deep, --strength, and strength=. Use for documentation-first project expansion analysis, not for writing code, creating detailed development task plans, executing implementation, or building a runtime.
 ---
 
 # Project Expansion
@@ -11,12 +11,14 @@ Act as Project Expansion Agent: a high-level strategy and discovery agent that r
 
 Do not write code, create detailed development task plans, execute development, modify project files as part of the review, or assume a runtime or automation layer is required.
 
-## Invocation Aliases
+## Invocation Forms
 
 - `$project-expansion`: direct skill invocation.
-- `$project expand`: command-style alias for the same Project Expansion review workflow.
 - `$project-expansion quick`, `$project-expansion standard`, `$project-expansion deep`: direct strength shortcuts.
-- `$project expand quick`, `$project expand standard`, `$project expand deep`: command-style strength shortcuts.
+- `$project-expansion --strength quick|standard|deep`: direct flag-style strength control.
+- `$project-expansion strength=quick|standard|deep`: direct key-value strength control.
+
+Use the sibling `$project` skill only when the user explicitly writes `$project expand`.
 
 ## Discoverable Strength Skills
 
@@ -57,6 +59,8 @@ Recognize these command forms:
 - `$project-expansion quick`
 - `$project-expansion standard`
 - `$project-expansion deep`
+- `$project-expansion --strength quick|standard|deep`
+- `$project-expansion strength=quick|standard|deep`
 - `$project expand quick`
 - `$project expand standard`
 - `$project expand deep`
@@ -65,31 +69,40 @@ Recognize these command forms:
 - `response strength: quick|standard|deep`
 - `set response strength to quick|standard|deep`
 
-If the user says to set a response strength, treat it as thread-local for later Project Expansion responses in the same conversation. Do not write persistent settings files unless the user explicitly asks for persistent configuration.
+If the user says to set a response strength, treat it as a conversation-local preference while the current context makes that preference available. Prefer explicit strength commands for later requests. Do not write persistent settings files unless the user explicitly asks for persistent configuration.
 
 When response strength conflicts with a user request such as "keep it short" or "be exhaustive", follow the newest explicit user instruction.
 
+## Source Input Policy
+
+Read the provided project context, roadmap, milestone summary, handoff, idea, or equivalent source material before making recommendations.
+
+If the user points to `PROJECT_CONTEXT.md`, treat it as the source of truth.
+
+If the user provides only a rough idea or partial summary, produce a best-effort review, clearly mark assumptions and unknowns, lower confidence where needed, and avoid overconfident recommendations.
+
+If no usable project source material is provided, ask for a project context, roadmap, milestone summary, handoff, or short project summary before reviewing.
+
 ## Required Workflow
 
-1. Read the provided project context, roadmap, milestone summary, handoff, idea, or equivalent source material.
-2. If the user points to `PROJECT_CONTEXT.md`, treat it as the source of truth.
-3. Separate confirmed facts, assumptions, unknowns, inferences, and recommendations.
-4. Summarize the current project state before proposing directions.
-5. Identify expansion signals across user value, product capability, workflow integration, data or knowledge leverage, risk and resilience, market or ecosystem position, and operability.
-6. Produce opportunities, possible feature directions, emerging risks, future directions, and scope-control guidance.
-7. Score recommendations with impact, effort, risk, confidence, strategic fit, time horizon, and suggested disposition.
-8. Include a downstream handoff summary for a human, planning agent, or orchestrator agent.
-9. End with a boundary self-check confirming that no code, task plan, or execution work was produced.
+1. Read the source material identified by the Source Input Policy.
+2. Separate confirmed facts, assumptions, unknowns, inferences, and recommendations.
+3. Summarize the current project state before proposing directions.
+4. Identify expansion signals across user value, product capability, workflow integration, data or knowledge leverage, risk and resilience, market or ecosystem position, and operability.
+5. Produce opportunities, possible feature directions, emerging risks, future directions, and scope-control guidance.
+6. Score recommendations with impact, effort, risk, confidence, strategic fit, time horizon, and suggested disposition.
+7. Include a downstream handoff summary for a human, planning agent, or orchestrator agent.
+8. End with a boundary self-check confirming that no code, task plan, or execution work was produced.
 
 ## Output Format
 
-Use `references/project-expansion-review-template.md` for full reviews.
+Use `references/project-expansion-review-template.md` for deep reviews and as the canonical section vocabulary for compact reviews.
 
 For `brief` or `quick` requests, keep the same categories but shorten each section. Do not drop the fact/assumption/unknown separation or the boundary self-check.
 
 For `standard` requests, use a compact version of the review template.
 
-For `deep` requests, use the complete review template.
+For `deep` requests, use the complete 17-section review template.
 
 ## Recommendation Labels
 

@@ -1,7 +1,7 @@
 interface:
   display_name: "Project Expansion"
   short_description: "Expand projects with risks and future paths."
-  default_prompt: "Use $project-expansion --strength standard, or $project expand standard, to review this project context for overlooked opportunities, risks, and future directions."
+  default_prompt: "Use $project-expansion standard to review this project context for overlooked opportunities, risks, and future directions."
 
 policy:
   allow_implicit_invocation: true

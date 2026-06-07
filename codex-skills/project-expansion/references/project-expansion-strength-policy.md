@@ -58,6 +58,8 @@ Output contract:
 - `$project-expansion quick`
 - `$project-expansion standard`
 - `$project-expansion deep`
+- `$project-expansion --strength quick|standard|deep`
+- `$project-expansion strength=quick|standard|deep`
 - `$project-expansion-quick`
 - `$project-expansion-standard`
 - `$project-expansion-deep`
@@ -70,7 +72,7 @@ Output contract:
 - `response strength: quick|standard|deep`
 - `set response strength to quick|standard|deep`
 
-If the user says to set a response strength, treat it as thread-local for later Project Expansion responses in the same conversation. Do not write persistent settings files unless the user explicitly asks for persistent configuration.
+If the user says to set a response strength, treat it as a conversation-local preference while the current context makes that preference available. Prefer explicit strength commands for later requests. Do not write persistent settings files unless the user explicitly asks for persistent configuration.
 
 ## Auto-Calibration Rules
 
@@ -81,6 +83,13 @@ If the user says to set a response strength, treat it as thread-local for later 
 - If the user selects `deep` but asks for a short answer, follow the newest explicit instruction and use `quick`.
 - If the input is too sparse for the requested depth, still honor the requested strength but lower confidence, mark unknowns, and avoid overconfident recommendations.
 - If external research would improve the review but is not explicitly allowed, list it as an open question instead of browsing or treating external assumptions as facts.
+
+## Source Input Rules
+
+- Read the provided project context, roadmap, milestone summary, handoff, idea, or equivalent source material before making recommendations.
+- If the user points to `PROJECT_CONTEXT.md`, treat it as the source of truth.
+- If the user provides only a rough idea or partial summary, produce a best-effort review, clearly mark assumptions and unknowns, lower confidence where needed, and avoid overconfident recommendations.
+- If no usable project source material is provided, ask for a project context, roadmap, milestone summary, handoff, or short project summary before reviewing.
 
 ## Scope-Control Rules
 
